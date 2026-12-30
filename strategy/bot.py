@@ -400,6 +400,11 @@ class Bot:
             )
             if bid < 0 or ask <= 0 or liquidity < MIN_LIQUIDITY:
                 continue
+            if side == "NO":
+                market_bid = bid
+                bid = 1 - ask
+                ask = 1 - market_bid
+                recent_change = -recent_change
             mid = (bid + ask) / 2
             spread = ask - bid
             if not MIN_CANDIDATE_MID <= mid <= MAX_CANDIDATE_MID:
