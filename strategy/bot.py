@@ -378,9 +378,9 @@ class Bot:
             side = self.infer_side(symbol if isinstance(symbol, str) else "")
             if not isinstance(symbol, str) or not isinstance(event_id, (str, int)) or side is None:
                 continue
-            active = instrument.get("active", instrument.get("is_active", True))
+            active = self.is_true(instrument.get("active", instrument.get("is_active", True))) or instrument.get("status") == "active"
             tradable = instrument.get("tradable", instrument.get("is_tradable", False))
-            binary = instrument.get("binary", instrument.get("is_binary", False))
+            binary = self.is_true(instrument.get("binary", instrument.get("is_binary", False))) or instrument.get("instrument_type") == "binary"
             close_only = instrument.get("close_only", instrument.get("is_close_only", False))
             if not self.is_true(active) or not self.is_true(tradable) or not self.is_true(binary):
                 continue
