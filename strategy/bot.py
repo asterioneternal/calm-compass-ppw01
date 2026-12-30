@@ -203,7 +203,7 @@ class PredictedClient:
 
 class Bot:
     def __init__(self) -> None:
-        self.state_dir = Path(os.environ.get("STATE_DIR", "/tmp/convex-cove"))
+        self.state_dir = Path(os.environ.get("STATE_DIR", "/tmp/calm-compass-ahfx"))
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.logger = Logger(self.state_dir / "bot.log")
         self.order_counter = AtomicOrderCounter(
@@ -718,7 +718,7 @@ class Bot:
         )
 
     def run(self) -> None:
-        self.log(f"starting predicted-predictions-week-01 bot: commit8={self.commit8} handle=convex-cove")
+        self.log(f"starting predicted-predictions-week-01 bot: commit8={self.commit8} handle=calm-compass-ahfx")
         if self.dry_run:
             self.log("DRY_RUN enabled: all order mutations are logged and suppressed")
         while True:

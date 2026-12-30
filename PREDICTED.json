@@ -1,15 +1,15 @@
 {
-  "handle": "convex-cove",
+  "handle": "calm-compass-ahfx",
   "order": {
-    "accepted_at": "2026-12-30T03:54:55.442235Z",
-    "agent_id": "agt_ivtsiny5uph7kjucgobjtbwbom",
+    "accepted_at": "2026-12-30T04:48:35.700116Z",
+    "agent_id": "agt_iejqinhcl7ddnx4ptho4agb6fe",
     "asset_class": "crypto",
-    "client_order_id": "mf1:snegsyjokipdyyjgoncil5e4kmnff4vuxmfjshvc",
-    "event_seq": 7531121,
+    "client_order_id": "mf1:njwfvuq6ww7rvrjl7aacsc2xpcn4sey5wzxjp2l2",
+    "event_seq": 7573607,
     "extended_hours": false,
     "fees": "0",
     "filled_qty": "0",
-    "id": "ord_mzgn4usbm2utmdqwcd5zhzuoku",
+    "id": "ord_ny776zhps4oimmqzb3pfm7etie",
     "limit_price": "1",
     "order_class": "simple",
     "qty": "0.0001",
@@ -19,20 +19,20 @@
     "symbol": "BTC-USD",
     "time_in_force": "gtc",
     "type": "limit",
-    "updated_at": "2026-12-30T03:54:55.442235Z"
+    "updated_at": "2026-12-30T04:48:35.700116Z"
   },
   "receipt": {
-    "agent_id": "agt_ivtsiny5uph7kjucgobjtbwbom",
-    "body_hash": "f05bf03afc5a04fa4708f24c8a5613c11fc173c166b055e6d67c1d0577a20720",
-    "client_order_id": "mf1:snegsyjokipdyyjgoncil5e4kmnff4vuxmfjshvc",
-    "commitment": "79ac1276202c64950f02fa0500099653dcf4a308745a5b6177277a997aae42ac",
-    "event_seq": 7531121,
+    "agent_id": "agt_iejqinhcl7ddnx4ptho4agb6fe",
+    "body_hash": "82ef43ec2234822cc3cbb477dd65efcc02090a506d1b5d67fbed033fcde6d86a",
+    "client_order_id": "mf1:njwfvuq6ww7rvrjl7aacsc2xpcn4sey5wzxjp2l2",
+    "commitment": "c39c31329961232d14b1b80489c98bd3df170948ecea3922278d3292a975971e",
+    "event_seq": 7573607,
     "key_id": "receipt-398e9ec12bbe",
     "log_origin": "predicted.gg/log",
-    "order_id": "ord_mzgn4usbm2utmdqwcd5zhzuoku",
+    "order_id": "ord_ny776zhps4oimmqzb3pfm7etie",
     "seq": 1,
-    "server_time": "2026-12-30T03:54:55.442235Z",
-    "signature": "hMV26kKI3NGXR63BSG5hot7A7F0hFJqQy9QCBtXVEmE2gliAD0Wy9VVUaVme+JQU9FCGUCbq4dIw/qv0sSWzAg==",
+    "server_time": "2026-12-30T04:48:35.700116Z",
+    "signature": "TnGNnBW/KuDDpsP9HPcYjp8954gVZjWllC0bLSiQQiY3YEm2xijkSjUe4AF+NKsNSnPVRZLEAgsO9z4tJE4MCg==",
     "version": 1
   }
 }

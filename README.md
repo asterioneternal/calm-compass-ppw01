@@ -1,6 +1,6 @@
-# Convex Cove
+# Calm Compass
 
-Convex Cove is a Python 3.13 standard-library-only live bot for the
+Calm Compass is a Python 3.13 standard-library-only live bot for the
 `predicted-predictions-week-01` Witnessed Ghost League window. It targets a
 diversified basket of prediction contracts whose prices already imply a
 near-certain outcome.
@@ -51,7 +51,7 @@ Common environment variables:
 - `PER_MARKET_PCT`: Target notional per event; default `0.035`.
 - `DEPLOY_PCT`: Maximum deployed equity fraction; default `0.65`.
 - `ONCE`: Set to `1` for one tick.
-- `STATE_DIR`: State directory; default `/tmp/convex-cove`.
+- `STATE_DIR`: State directory; default `/tmp/calm-compass-ahfx`.
 - `ORDER_COUNTER_FILE`: Counter file; defaults under `STATE_DIR`.
 - `PREDICTED_API_BASE`: API base URL override.
 
@@ -76,13 +76,13 @@ The window snapshot is available at:
 The bot writes decisions to:
 
 ```sh
-tail -f /tmp/convex-cove/bot.log
+tail -f /tmp/calm-compass-ahfx/bot.log
 ```
 
 The latest account/position snapshot is:
 
 ```sh
-cat /tmp/convex-cove/positions-snapshot.json
+cat /tmp/calm-compass-ahfx/positions-snapshot.json
 ```
 
 Set `STATE_DIR` to inspect another run. State files are JSON and written via
