@@ -11,6 +11,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from decimal import Decimal, ROUND_UP
 from pathlib import Path
 from typing import Any
 
@@ -493,6 +494,15 @@ class Bot:
         return 0.01
 
     @staticmethod
+    def price_increment(instrument: dict[str, Any], market: dict[str, Any]) -> float:
+        for source in (market, instrument):
+            for key in ("price_increment", "price_tick_size", "tick_size"):
+                value = Bot.number(source.get(key), 0.0)
+                if value > 0:
+                    return value
+        return 0.001
+
+    @staticmethod
     def minimum_quantity(instrument: dict[str, Any]) -> float:
         for key in ("min_qty", "minimum_quantity", "min_quantity"):
             value = Bot.number(instrument.get(key), 5.0)
@@ -509,6 +519,18 @@ class Bot:
     @staticmethod
     def format_quantity(quantity: float) -> str:
         return f"{quantity:.2f}"
+
+    @staticmethod
+    def format_limit_price(price: float, increment: float) -> str:
+        if increment <= 0:
+            increment = 0.001
+        quantized = Decimal(str(price)).quantize(Decimal(str(increment)), rounding=ROUND_UP)
+        formatted = format(quantized, "f")
+        if "." not in formatted:
+            return f"{formatted}.00"
+        whole_number, decimals = formatted.split(".", 1)
+        decimals = decimals.rstrip("0")
+        return f"{whole_number}.{decimals.ljust(2, '0')}"
 
     def open_order_map(self, open_orders: list[dict[str, Any]]) -> dict[tuple[str, str], dict[str, Any]]:
         result: dict[tuple[str, str], dict[str, Any]] = {}
@@ -567,9 +589,12 @@ class Bot:
             "symbol": candidate.symbol,
             "side": "buy",
             "type": "limit",
+            "asset_class": "prediction",
             "qty": self.format_quantity(quantity),
-            "limit_price": f"{candidate.ask:.2f}",
-            "time_in_force": "day",
+            "limit_price": self.format_limit_price(
+                candidate.ask, self.price_increment(candidate.instrument, candidate.market)
+            ),
+            "time_in_force": "gtc",
             "client_order_id": f"mf1.{self.commit8}.{self.order_counter.next()}",
         }
         if self.dry_run:

@@ -15,7 +15,7 @@ of an event, selects the expensive market-consensus side, keeps at most one
 side per event, and ranks nearer expiries higher.
 
 The portfolio targets the top 18 events at up to 3.5% of equity each and a
-maximum 65% deployed. Orders are marketable day limits at the ask, rounded to
+maximum 65% deployed. Orders are marketable GTC limits at the ask, rounded to
 the instrument increment, and require the exchange minimum quantity. Existing
 positions can be laddered toward target notional when price has risen. Every
 order is checked against the 25%-of-equity single-order cap before submission.
