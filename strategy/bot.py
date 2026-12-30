@@ -406,7 +406,10 @@ class Bot:
                 continue
             if spread > MAX_SPREAD or recent_change < MIN_RECENT_CHANGE or recent_change < EXTREME_RECENT_CHANGE:
                 continue
-            ends_at = parse_datetime(instrument.get("ends_at", instrument.get("end_at", instrument.get("close_at"))))
+            ends_at_value = instrument.get("ends_at", instrument.get("end_at", instrument.get("close_at")))
+            if ends_at_value is None:
+                ends_at_value = market.get("ends_at", market.get("end_at", market.get("close_at")))
+            ends_at = parse_datetime(ends_at_value)
             if ends_at is None or ends_at < now:
                 continue
             days_to_end = max(0.0, (ends_at - now).total_seconds() / 86400)
