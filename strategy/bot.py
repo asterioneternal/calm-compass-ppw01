@@ -335,13 +335,10 @@ class Bot:
     @staticmethod
     def infer_side(symbol: str) -> str | None:
         normalized = symbol.upper()
-        for separator in ("_", "-", ".", ":", " "):
-            parts = normalized.split(separator)
-            if parts and parts[-1] in {"YES", "NO"}:
-                return parts[-1]
-        if normalized.endswith("YES"):
+        stem = normalized.partition(".")[0]
+        if stem.endswith("_YES") or stem.endswith("YES"):
             return "YES"
-        if normalized.endswith("NO"):
+        if stem.endswith("_NO") or stem.endswith("NO"):
             return "NO"
         return None
 
