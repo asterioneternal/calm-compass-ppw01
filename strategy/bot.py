@@ -25,8 +25,8 @@ API_BASE = os.environ.get("PREDICTED_API_BASE", "https://api.predicted.gg").rstr
 WINDOW_START = datetime(2026, 12, 26, 23, 47, tzinfo=timezone.utc)
 WINDOW_END = datetime(2027, 1, 2, 23, 47, tzinfo=timezone.utc)
 MAX_ORDER_EQUITY_PCT = 0.25
-MIN_CANDIDATE_MID = 0.90
-MAX_CANDIDATE_MID = 0.985
+MIN_CANDIDATE_MID = 0.85
+MAX_CANDIDATE_MID = 0.99
 MAX_SPREAD = 0.03
 MIN_LIQUIDITY = 5000
 MIN_RECENT_CHANGE = -0.05
