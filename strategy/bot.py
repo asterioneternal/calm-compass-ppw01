@@ -186,14 +186,14 @@ class PredictedClient:
             if cursor is not None:
                 request_params["next_cursor"] = cursor
             response = self.request("GET", path, request_params)
-            if response.get("has_more") is False:
-                break
             page: list[Any] = []
             for key in collection_keys:
                 value = response.get(key)
                 if isinstance(value, list):
                     page.extend(value)
             records.extend(item for item in page if isinstance(item, dict))
+            if response.get("has_more") is False:
+                break
             cursor = response.get("next_cursor")
             if cursor is None or not str(cursor) or str(cursor) in seen_cursors:
                 break
