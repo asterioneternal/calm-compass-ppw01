@@ -186,6 +186,8 @@ class PredictedClient:
             if cursor is not None:
                 request_params["next_cursor"] = cursor
             response = self.request("GET", path, request_params)
+            if response.get("has_more") is False:
+                break
             page: list[Any] = []
             for key in collection_keys:
                 value = response.get(key)
@@ -285,7 +287,7 @@ class Bot:
         return self.client.paginate(
             "/v1/instruments",
             {"asset_class": "prediction", "resolution_status": "open"},
-            ("instruments", "data", "results"),
+            ("items", "instruments", "data", "results"),
         )
 
     def get_market(self, symbol: str) -> dict[str, Any] | None:
