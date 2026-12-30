@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+order-counter
+order-counter.lock
+state/
